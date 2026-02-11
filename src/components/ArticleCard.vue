@@ -1,21 +1,32 @@
 <template>
-  <div class="article-card">
-    <div class="article-meta">
-      <span class="article-date">{{ article.date }}</span>
-      <span class="article-category">{{ article.category }}</span>
-    </div>
-    <h3 class="article-title">
-      <router-link :to="'/article/' + article.id">{{ article.title }}</router-link>
-    </h3>
-    <p class="article-excerpt">{{ article.excerpt }}</p>
-    <div class="article-footer">
-      <router-link :to="'/article/' + article.id" class="read-more">阅读全文 →</router-link>
-      <div class="article-stats">
-        <span class="views">{{ article.views }} 阅读</span>
-        <span class="comments">{{ article.comments }} 评论</span>
+  <el-card class="article-card" shadow="hover" :body-style="{ padding: '1.5rem' }">
+    <div class="article-content" :class="{ 'no-image': !article.image || imageLoading || imageError }">
+      <div class="article-image" v-if="article.image && !imageLoading && !imageError">
+        <img 
+          :src="article.image" 
+          :alt="article.title"
+          @load="imageLoading = false"
+          @error="imageError = true"
+        >
+      </div>
+      <div class="article-info">
+        <div class="article-meta">
+          <el-tag type="success" size="small">{{ article.category }}</el-tag>
+          <span class="article-date">{{ article.date }}</span>
+        </div>
+        <h3 class="article-title">
+          <router-link :to="'/article/' + article.id">{{ article.title }}</router-link>
+        </h3>
+        <p class="article-excerpt">{{ article.excerpt }}</p>
+        <div class="article-footer">
+          <div class="article-author">By {{ article.author }}</div>
+          <el-button type="primary" size="small" :plain="true">
+            <router-link :to="'/article/' + article.id">阅读文章 →</router-link>
+          </el-button>
+        </div>
       </div>
     </div>
-  </div>
+  </el-card>
 </template>
 
 <script>
@@ -25,45 +36,75 @@ export default {
       type: Object,
       required: true
     }
+  },
+  data() {
+    return {
+      imageLoading: true,
+      imageError: false
+    }
   }
 }
 </script>
 
 <style scoped>
 .article-card {
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 1.5rem;
   margin-bottom: 1.5rem;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .article-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.article-content {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.article-content.no-image {
+  display: block;
+}
+
+.article-image {
+  width: 200px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .article-meta {
   display: flex;
+  align-items: center;
   gap: 1rem;
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
-  color: #666;
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 0.5rem;
 }
 
-.article-category {
-  background-color: #4CAF50;
-  color: white;
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
+.article-date {
+  color: #888;
   font-size: 0.75rem;
 }
 
 .article-title {
   margin: 0 0 1rem 0;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
   color: #333;
+  line-height: 1.4;
 }
 
 .article-title a {
@@ -73,36 +114,42 @@ export default {
 }
 
 .article-title a:hover {
-  color: #4CAF50;
+  color: #42b983;
 }
 
 .article-excerpt {
   color: #666;
   line-height: 1.6;
-  margin-bottom: 1.5rem;
+  margin-bottom: auto;
+  font-size: 0.875rem;
 }
 
 .article-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: 1rem;
 }
 
-.read-more {
-  color: #4CAF50;
+.article-author {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.el-button a {
+  color: inherit;
   text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
 }
 
-.read-more:hover {
-  color: #388E3C;
-}
-
-.article-stats {
-  display: flex;
-  gap: 1rem;
-  font-size: 0.875rem;
-  color: #666;
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .article-content {
+    flex-direction: column;
+  }
+  
+  .article-image {
+    width: 100%;
+    height: 200px;
+  }
 }
 </style>

@@ -27,6 +27,11 @@ const router = createRouter({
       path: '/publish',
       name: 'publish',
       component: () => import('../views/Publish.vue')
+    },
+    {
+      path: '/profile',
+      name: 'profile',
+      component: () => import('../views/Dashboard.vue')
     }
   ]
 })

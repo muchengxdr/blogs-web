@@ -1,62 +1,79 @@
 <template>
-  <nav class="navbar">
-    <div class="container">
-      <div class="logo">
-        <router-link to="/">我的博客</router-link>
+  <div class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-left">
+        <router-link to="/" class="logo">我的博客</router-link>
       </div>
-      <ul class="nav-menu">
-        <li><router-link to="/">首页</router-link></li>
-        <li><router-link to="/about">关于</router-link></li>
-        <li><router-link to="/contact">联系</router-link></li>
-      </ul>
+      <div class="navbar-right">
+        <el-menu
+          :default-active="activeIndex"
+          mode="horizontal"
+          background-color="#333"
+          text-color="#fff"
+          active-text-color="#4CAF50"
+          router
+        >
+          <el-menu-item index="/">首页</el-menu-item>
+          <el-menu-item index="/about">关于</el-menu-item>
+          <el-menu-item index="/contact">联系</el-menu-item>
+          <el-menu-item index="/profile">个人中心</el-menu-item>
+        </el-menu>
+      </div>
     </div>
-  </nav>
+  </div>
 </template>
+
+<script>
+export default {
+  name: 'Navbar',
+  computed: {
+    activeIndex() {
+      return this.$route.path
+    }
+  }
+}
+</script>
 
 <style scoped>
 .navbar {
-  background-color: #333;
-  color: white;
-  padding: 1rem 0;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
+  background-color: #333;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
+.navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 20px;
+  height: 60px;
 }
 
-.logo a {
-  color: white;
-  text-decoration: none;
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
   font-size: 1.5rem;
   font-weight: bold;
-}
-
-.nav-menu {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-menu a {
   color: white;
   text-decoration: none;
-  transition: color 0.3s ease;
+  margin-right: 2rem;
 }
 
-.nav-menu a:hover {
-  color: #4CAF50;
+/* 隐藏Element Plus默认的menu边框和背景 */
+.navbar-right :deep(.el-menu) {
+  background-color: transparent;
+  border: none;
 }
 </style>

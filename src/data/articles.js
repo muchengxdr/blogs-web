@@ -8,7 +8,8 @@ export const articles = [
     category: '前端开发',
     author: '张三',
     views: 1234,
-    comments: 23
+    comments: 23,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Vue%203%20logo%20with%20modern%20web%20development%20background&image_size=square'
   },
   {
     id: 2,
@@ -19,7 +20,8 @@ export const articles = [
     category: 'JavaScript',
     author: '李四',
     views: 892,
-    comments: 15
+    comments: 15,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=JavaScript%20async%20programming%20concept%20with%20promises%20and%20async%20await&image_size=square'
   },
   {
     id: 3,
@@ -30,7 +32,8 @@ export const articles = [
     category: 'CSS',
     author: '王五',
     views: 1567,
-    comments: 31
+    comments: 31,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=CSS%20Grid%20layout%20visualization%20with%20grid%20lines%20and%20boxes&image_size=square'
   },
   {
     id: 4,
@@ -41,7 +44,8 @@ export const articles = [
     category: '前端框架',
     author: '赵六',
     views: 2109,
-    comments: 45
+    comments: 45,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=React%20vs%20Vue%20comparison%20with%20logos%20and%20features&image_size=square'
   },
   {
     id: 5,
@@ -52,7 +56,8 @@ export const articles = [
     category: '性能优化',
     author: '孙七',
     views: 1789,
-    comments: 38
+    comments: 38,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Frontend%20performance%20optimization%20visualization%20with%20speed%20metrics&image_size=square'
   }
 ];
 

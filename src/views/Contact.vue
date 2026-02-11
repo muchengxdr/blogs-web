@@ -1,50 +1,47 @@
 <template>
   <div class="contact">
     <div class="container">
-      <h1 class="page-title">联系我</h1>
-      <div class="contact-content">
-        <div class="contact-form">
-          <h2>发送消息</h2>
-          <form @submit.prevent="submitForm">
-            <div class="form-group">
-              <label for="name">姓名</label>
-              <input type="text" id="name" v-model="form.name" required>
+      <el-page-header :title="'联系我'" class="page-header" />
+      <el-card class="contact-content" shadow="hover">
+        <el-row :gutter="20">
+          <el-col :xs="24" :md="12">
+            <div class="contact-form">
+              <h2>发送消息</h2>
+              <el-form :model="form" :rules="rules" ref="formRef" label-width="80px">
+                <el-form-item label="姓名" prop="name">
+                  <el-input v-model="form.name" placeholder="请输入您的姓名" />
+                </el-form-item>
+                <el-form-item label="邮箱" prop="email">
+                  <el-input v-model="form.email" type="email" placeholder="请输入您的邮箱" />
+                </el-form-item>
+                <el-form-item label="主题" prop="subject">
+                  <el-input v-model="form.subject" placeholder="请输入消息主题" />
+                </el-form-item>
+                <el-form-item label="消息" prop="message">
+                  <el-input v-model="form.message" type="textarea" :rows="5" placeholder="请输入您的消息" />
+                </el-form-item>
+                <el-form-item>
+                  <el-button type="primary" @click="submitForm">发送消息</el-button>
+                </el-form-item>
+              </el-form>
             </div>
-            <div class="form-group">
-              <label for="email">邮箱</label>
-              <input type="email" id="email" v-model="form.email" required>
+          </el-col>
+          <el-col :xs="24" :md="12">
+            <div class="contact-info">
+              <h2>联系方式</h2>
+              <el-card v-for="(item, index) in contactItems" :key="index" shadow="hover" style="margin-bottom: 1rem;">
+                <template #header>
+                  <div class="info-header">
+                    <h3>{{ item.title }}</h3>
+                  </div>
+                </template>
+                <p v-if="!item.link">{{ item.content }}</p>
+                <el-link v-else :href="item.link" target="_blank">{{ item.content }}</el-link>
+              </el-card>
             </div>
-            <div class="form-group">
-              <label for="subject">主题</label>
-              <input type="text" id="subject" v-model="form.subject" required>
-            </div>
-            <div class="form-group">
-              <label for="message">消息</label>
-              <textarea id="message" v-model="form.message" rows="5" required></textarea>
-            </div>
-            <button type="submit" class="submit-btn">发送消息</button>
-          </form>
-        </div>
-        <div class="contact-info">
-          <h2>联系方式</h2>
-          <div class="info-item">
-            <h3>邮箱</h3>
-            <p>example@example.com</p>
-          </div>
-          <div class="info-item">
-            <h3>GitHub</h3>
-            <p><a href="https://github.com/example" target="_blank">github.com/example</a></p>
-          </div>
-          <div class="info-item">
-            <h3>微博</h3>
-            <p><a href="https://weibo.com/example" target="_blank">weibo.com/example</a></p>
-          </div>
-          <div class="info-item">
-            <h3>微信公众号</h3>
-            <p>我的前端博客</p>
-          </div>
-        </div>
-      </div>
+          </el-col>
+        </el-row>
+      </el-card>
     </div>
   </div>
 </template>
@@ -59,20 +56,53 @@ export default {
         email: '',
         subject: '',
         message: ''
-      }
+      },
+      rules: {
+        name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
+        email: [
+          { required: true, message: '请输入邮箱', trigger: 'blur' },
+          { type: 'email', message: '请输入正确的邮箱格式', trigger: 'blur' }
+        ],
+        subject: [{ required: true, message: '请输入主题', trigger: 'blur' }],
+        message: [{ required: true, message: '请输入消息', trigger: 'blur' }]
+      },
+      contactItems: [
+        {
+          title: '邮箱',
+          content: 'example@example.com',
+          link: ''
+        },
+        {
+          title: 'GitHub',
+          content: 'github.com/example',
+          link: 'https://github.com/example'
+        },
+        {
+          title: '微博',
+          content: 'weibo.com/example',
+          link: 'https://weibo.com/example'
+        },
+        {
+          title: '微信公众号',
+          content: '我的前端博客',
+          link: ''
+        }
+      ]
     }
   },
   methods: {
     submitForm() {
-      // 这里可以添加表单提交逻辑
-      alert('消息发送成功！');
-      // 重置表单
-      this.form = {
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      };
+      this.$refs.formRef.validate((valid) => {
+        if (valid) {
+          // 这里可以添加表单提交逻辑
+          this.$message.success('消息发送成功！');
+          // 重置表单
+          this.$refs.formRef.resetFields();
+        } else {
+          this.$message.error('请填写所有必填字段');
+          return false;
+        }
+      });
     }
   }
 }
@@ -89,27 +119,12 @@ export default {
   padding: 0 1rem;
 }
 
-.page-title {
-  font-size: 2.5rem;
-  color: #333;
+.page-header {
   margin-bottom: 2rem;
-  text-align: center;
 }
 
 .contact-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 2rem;
-}
-
-@media (max-width: 768px) {
-  .contact-content {
-    grid-template-columns: 1fr;
-  }
+  margin-bottom: 2rem;
 }
 
 .contact-form h2,
@@ -119,72 +134,9 @@ export default {
   margin-bottom: 1.5rem;
 }
 
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: #555;
-  font-weight: 500;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 1rem;
-  resize: vertical;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #4CAF50;
-  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
-}
-
-.submit-btn {
-  background-color: #4CAF50;
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.submit-btn:hover {
-  background-color: #388E3C;
-}
-
-.info-item {
-  margin-bottom: 1.5rem;
-}
-
-.info-item h3 {
-  color: #555;
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
-}
-
-.info-item p {
-  color: #666;
+.info-header h3 {
   margin: 0;
-}
-
-.info-item a {
-  color: #4CAF50;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.info-item a:hover {
-  color: #388E3C;
-  text-decoration: underline;
+  color: #555;
+  font-size: 1.1rem;
 }
 </style>

@@ -1,10 +1,11 @@
 <template>
   <div class="app">
-    <Navbar />
-    <main class="main-content">
+    <!-- 只在非publish和非profile路由显示导航栏和底部栏 -->
+    <Navbar v-if="$route.path !== '/publish' && $route.path !== '/profile'" />
+    <main class="main-content" :class="{ 'publish-content': $route.path === '/publish', 'profile-content': $route.path === '/profile' }">
       <router-view />
     </main>
-    <Footer />
+    <Footer v-if="$route.path !== '/publish' && $route.path !== '/profile'" />
   </div>
 </template>
 
@@ -39,5 +40,18 @@ body {
 .main-content {
   min-height: calc(100vh - 200px);
   margin-top: 80px;
+}
+
+/* Publish路由的特殊样式 */
+.main-content.publish-content {
+  min-height: 100vh;
+  margin-top: 0;
+  background-color: #1a1a1a;
+}
+
+/* Profile路由的特殊样式 */
+.main-content.profile-content {
+  min-height: 100vh;
+  margin-top: 0;
 }
 </style>

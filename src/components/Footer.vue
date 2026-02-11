@@ -1,16 +1,16 @@
 <template>
-  <footer class="footer">
+  <el-footer class="footer" :height="'auto'">
     <div class="container">
       <div class="footer-content">
         <p>&copy; {{ new Date().getFullYear() }} 我的博客. All rights reserved.</p>
         <div class="footer-links">
-          <a href="#">隐私政策</a>
-          <a href="#">使用条款</a>
-          <a href="#">RSS订阅</a>
+          <el-link type="info" href="#">隐私政策</el-link>
+          <el-link type="info" href="#">使用条款</el-link>
+          <el-link type="info" href="#">RSS订阅</el-link>
         </div>
       </div>
     </div>
-  </footer>
+  </el-footer>
 </template>
 
 <style scoped>
@@ -33,13 +33,11 @@
   gap: 1.5rem;
 }
 
-.footer-links a {
+.el-link--info {
   color: white;
-  text-decoration: none;
-  transition: color 0.3s ease;
 }
 
-.footer-links a:hover {
+.el-link--info:hover {
   color: #4CAF50;
 }
 </style>
